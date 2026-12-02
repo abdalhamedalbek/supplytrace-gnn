@@ -6,7 +6,7 @@ I carried out the experiments for this collaborative project. This portfolio pag
 
 ## Interactive demo
 
-<!-- Add the GitHub Pages link after verifying the deployment. -->
+[Open the interactive SupplyTrace-GNN demo](https://abdalhamedalbek.github.io/supplytrace-gnn/)
 
 Choose either of the two synthetic examples and select an evidence node to see its relationships. You can switch to counts by evidence type to see what information is lost when the connections are removed. The browser displays illustrative examples and does not install packages or run a model.
 
