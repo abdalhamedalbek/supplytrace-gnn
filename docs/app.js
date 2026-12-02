@@ -229,7 +229,7 @@ function startAnalysis() {
 async function load() {
   get("load-error").hidden = true;
   try {
-    const response = await fetch("./showcase.json", { credentials: "omit" });
+    const response = await fetch("./showcase.json?v=console-3", { credentials: "omit" });
     if (!response.ok) throw new Error("Demo data unavailable");
     const data = await response.json();
     if (data.schema !== 3 || data.source !== "synthetic_precomputed" || data.cases.length !== 2) throw new Error("Unexpected data");
