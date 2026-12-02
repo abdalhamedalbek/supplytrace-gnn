@@ -2,66 +2,76 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore example package-installation evidence in the SupplyTrace-GNN portfolio demo.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Investigate synthetic installation evidence in the SupplyTrace-GNN portfolio console.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./app.css">
   <script src="./app.js" defer></script>
-  <title>SupplyTrace-GNN · Behavior evidence explorer</title>
+  <title>SupplyTrace-GNN · Investigation Console</title>
 </head>
 <body>
-  <a class="skip" href="#explorer">Skip to the evidence explorer</a>
-  <header class="hero">
-    <p class="byline">Abdalhamid Albeik · Research portfolio</p>
-    <h1>SupplyTrace-GNN</h1>
-    <p>Explore how installation evidence can be represented as a graph for Python package screening.</p>
-    <nav aria-label="Project sections">
-      <a href="#explorer">Explore evidence</a>
-      <a href="https://github.com/abdalhamedalbek/supplytrace-gnn">Project on GitHub</a>
+  <a class="skip" href="#workspace">Skip to the investigation</a>
+  <aside class="sidebar" aria-label="Case controls">
+    <h2>Analysis source</h2>
+    <p class="source">Synthetic installation evidence</p>
+    <h3>Evidence case catalog</h3>
+    <label for="case">Select a sample</label>
+    <div class="select-wrap"><select id="case" disabled></select></div>
+    <p id="case-topic" class="case-topic"></p>
+    <button id="start" class="primary" type="button" disabled>Start Analysis</button>
+    <p class="quick-label">Quick evidence cases</p>
+    <div class="quick" id="quick" aria-label="Quick cases"></div>
+    <a class="repo" href="https://github.com/abdalhamedalbek/supplytrace-gnn">Project on GitHub</a>
+  </aside>
+
+  <main id="workspace">
+    <header class="banner">
+      <div><p class="author">Abdalhamid Albeik</p><h1>SupplyTrace-GNN</h1><p>Python package installation · Behavior evidence</p></div>
+      <div class="context"><span>Selected case</span><strong id="selected-case">Loading…</strong></div>
+    </header>
+    <p class="note">The original models scored two synthetic cases offline. This console replays their saved results outside the research evaluation.</p>
+    <div id="load-error" hidden><p role="alert">The demonstration cases could not be loaded.</p><button id="retry" type="button">Retry</button></div>
+    <section id="cards" class="cards" aria-label="Case summary" hidden>
+      <article><h2>Package prediction</h2><strong id="gnn-class"></strong><p>Typed GraphSAGE</p></article>
+      <article class="score-card"><div><h2>Malicious-class score</h2><strong id="gnn-score"></strong><p>Typed GraphSAGE</p></div><div class="score-ring" id="score-ring" aria-hidden="true"></div></article>
+      <article><h2>Model agreement</h2><strong id="agreement"></strong><p>GraphSAGE and XGBoost</p></article>
+      <article><h2>Evidence graph</h2><strong id="graph-count"></strong><p>Nodes / typed relations</p></article>
+    </section>
+
+    <nav id="tabs" class="tabs" aria-label="Investigation workspaces">
+      <button type="button" data-view="evidence" aria-pressed="true">Evidence Graph</button>
+      <button type="button" data-view="explanation" aria-pressed="false" disabled>Explanation</button>
+      <button type="button" data-view="comparison" aria-pressed="false" disabled>Model Comparison</button>
     </nav>
-  </header>
 
-  <main>
-    <p id="loading" role="status">Loading evidence examples.</p>
-    <div id="failure" hidden><p role="alert">The demo data could not be loaded.</p><button id="retry" type="button">Retry</button></div>
-    <section id="explorer" aria-labelledby="explorer-title" hidden>
-      <div class="section-head">
-        <div><h2 id="explorer-title">Explore installation evidence</h2><p>Pick an example and select a node to inspect its relations.</p></div>
-        <label class="select-label">Synthetic example <select id="case"></select></label>
-      </div>
-
-      <p class="note">Illustrative cases with fictional identifiers. Evidence highlights are curated examples. This page does not run inference or execute packages.</p>
-      <div class="explorer-grid">
-        <div class="panel graph-panel">
-          <div class="toolbar" aria-label="Evidence view">
-            <button id="typed" type="button" aria-pressed="true">Typed graph</button>
-            <button id="pooled" type="button" aria-pressed="false">Pooled evidence</button>
-            <label class="focus"><input id="focus" type="checkbox"> Highlight evidence</label>
-          </div>
-          <div class="plot" id="graph" role="group" aria-label="Interactive evidence graph">
-            <canvas id="connections" aria-hidden="true"></canvas>
-            <div id="nodes"></div>
-          </div>
-          <div id="pooled-view" class="pooled" hidden><h3>Evidence counts by node type</h3><dl id="counts"></dl></div>
-          <p class="plot-caption" id="view-description"></p>
+    <section class="panel" id="evidence" aria-labelledby="graph-heading">
+      <div class="panel-bar"><h2 id="graph-heading">Evidence Graph</h2><p id="status" role="status">Loading cases</p></div>
+      <div id="staging" class="staging"><div><h3>Ready to analyze</h3><p>Choose a sample and press <strong>Start Analysis</strong> to reveal its saved evidence.</p></div></div>
+      <div id="graph-interface" hidden>
+        <div class="toolbar">
+          <label>Evidence view <span class="select-wrap"><select id="mode"><option value="replay">Animated evidence cards</option><option value="complete">Complete graph</option></select></span></label>
+          <button id="skip" type="button" hidden>Show all evidence</button>
         </div>
-
-        <aside class="panel inspector" aria-labelledby="inspector-title">
-          <p id="case-summary" class="case-summary"></p>
-          <h3 id="inspector-title">Evidence details</h3>
-          <div id="detail" aria-live="polite">
-            <p class="type" id="node-type"></p>
-            <h4 id="node-title"></h4>
-            <p id="node-description"></p>
-            <p class="subhead">Typed relations</p>
-            <ul id="relations"></ul>
-          </div>
-          <p class="pooled-detail" id="pooled-detail" hidden>Pooled evidence keeps category totals. It discards which nodes were linked to one another.</p>
-        </aside>
+        <div class="graph-surface">
+          <div id="plot" class="plot" role="group" aria-label="Interactive behavior evidence graph"><canvas id="edges" aria-hidden="true"></canvas><div id="nodes"></div></div>
+          <section class="log" aria-labelledby="log-title"><div class="log-heading"><h3 id="log-title">Explanation log</h3><p id="log-count"></p></div><p id="log-note">Relations appear in explanation rank order.</p><ol id="log-entries"></ol></section>
+        </div>
+        <div class="inspector"><div><p class="overline" id="node-type"></p><h3 id="node-title"></h3></div><div><h4>Connected evidence</h4><ul id="relations"></ul></div></div>
       </div>
     </section>
 
+    <section class="panel detail-panel" id="explanation" aria-labelledby="explanation-heading" hidden>
+      <h2 id="explanation-heading">Explanation</h2>
+      <p>The original graph explainer ranked these relations on the synthetic case. The highlighted subset is the evidence it selected for the GraphSAGE prediction. The order does not represent a timeline.</p>
+      <ol id="ranked"></ol>
+    </section>
+
+    <section class="panel detail-panel" id="comparison" aria-labelledby="comparison-heading" hidden>
+      <h2 id="comparison-heading">Model Comparison</h2>
+      <p>Saved scores for the same synthetic installation record. GraphSAGE uses typed graph relations and numeric evidence. XGBoost uses numeric evidence. The scores do not establish the safety of any real package.</p>
+      <div class="scores" id="comparison-scores"></div>
+    </section>
   </main>
 </body>
 </html>
