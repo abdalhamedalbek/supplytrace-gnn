@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore example package-installation evidence in the SupplyTrace-GNN portfolio demo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+  <title>SupplyTrace-GNN · Behavior evidence explorer</title>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to the evidence explorer</a>
+  <header class="hero">
+    <p class="byline">Abdalhamid Albeik · Research portfolio</p>
+    <h1>SupplyTrace-GNN</h1>
+    <p>Explore how installation evidence can be represented as a graph for Python package screening.</p>
+    <nav aria-label="Project sections">
+      <a href="#explorer">Explore evidence</a>
+      <a href="https://github.com/abdalhamedalbek/supplytrace-gnn">Project on GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="loading" role="status">Loading evidence examples.</p>
+    <div id="failure" hidden><p role="alert">The demo data could not be loaded.</p><button id="retry" type="button">Retry</button></div>
+    <section id="explorer" aria-labelledby="explorer-title" hidden>
+      <div class="section-head">
+        <div><h2 id="explorer-title">Explore installation evidence</h2><p>Pick an example and select a node to inspect its relations.</p></div>
+        <label class="select-label">Synthetic example <select id="case"></select></label>
+      </div>
+
+      <p class="note">Illustrative cases with fictional identifiers. Evidence highlights are curated examples. This page does not run inference or execute packages.</p>
+      <div class="explorer-grid">
+        <div class="panel graph-panel">
+          <div class="toolbar" aria-label="Evidence view">
+            <button id="typed" type="button" aria-pressed="true">Typed graph</button>
+            <button id="pooled" type="button" aria-pressed="false">Pooled evidence</button>
+            <label class="focus"><input id="focus" type="checkbox"> Highlight evidence</label>
+          </div>
+          <div class="plot" id="graph" role="group" aria-label="Interactive evidence graph">
+            <canvas id="connections" aria-hidden="true"></canvas>
+            <div id="nodes"></div>
+          </div>
+          <div id="pooled-view" class="pooled" hidden><h3>Evidence counts by node type</h3><dl id="counts"></dl></div>
+          <p class="plot-caption" id="view-description"></p>
+        </div>
+
+        <aside class="panel inspector" aria-labelledby="inspector-title">
+          <p id="case-summary" class="case-summary"></p>
+          <h3 id="inspector-title">Evidence details</h3>
+          <div id="detail" aria-live="polite">
+            <p class="type" id="node-type"></p>
+            <h4 id="node-title"></h4>
+            <p id="node-description"></p>
+            <p class="subhead">Typed relations</p>
+            <ul id="relations"></ul>
+          </div>
+          <p class="pooled-detail" id="pooled-detail" hidden>Pooled evidence keeps category totals. It discards which nodes were linked to one another.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

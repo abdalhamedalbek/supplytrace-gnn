@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "example_data": "synthetic",
+  "examples": [
+    {
+      "id": "dependency",
+      "label": "Sample A · Dependency evidence",
+      "summary": "A fictional sample with an installation dependency and aggregate process, system-call, and directory evidence.",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "package",
+          "label": "Sample A",
+          "x": 50,
+          "y": 51,
+          "focus": true,
+          "description": "The package root links the evidence categories observed for the same installation record. Its identifier is metadata."
+        },
+        {
+          "id": "helper",
+          "type": "dependency",
+          "label": "Helper module",
+          "x": 18,
+          "y": 24,
+          "focus": true,
+          "description": "The installation record lists a direct dependency. The relation records its role in the evidence graph."
+        },
+        {
+          "id": "worker",
+          "type": "process",
+          "label": "Build worker",
+          "x": 82,
+          "y": 24,
+          "focus": false,
+          "description": "A process name appears in the aggregated file-read evidence. Parent and child process links are unavailable here."
+        },
+        {
+          "id": "file-call",
+          "type": "syscall",
+          "label": "File access",
+          "x": 18,
+          "y": 78,
+          "focus": false,
+          "description": "A file-related system-call category was observed. The graph does not preserve individual call times."
+        },
+        {
+          "id": "cache",
+          "type": "directory_category",
+          "label": "Build cache",
+          "x": 82,
+          "y": 78,
+          "focus": true,
+          "description": "The evidence records an accessed directory category. Exact file paths are outside the schema represented here."
+        }
+      ],
+      "edges": [
+        {
+          "from": "root",
+          "to": "helper",
+          "type": "directly_depends_on"
+        },
+        {
+          "from": "root",
+          "to": "worker",
+          "type": "has_read_process"
+        },
+        {
+          "from": "root",
+          "to": "file-call",
+          "type": "performs_file_syscall"
+        },
+        {
+          "from": "root",
+          "to": "cache",
+          "type": "accesses_directory_category"
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "label": "Sample B · Behavior pattern",
+      "summary": "A fictional sample with three positions in a supplied behavior pattern. Dotted edges show order inside that pattern.",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "package",
+          "label": "Sample B",
+          "x": 18,
+          "y": 51,
+          "focus": false,
+          "description": "The package root links this aggregate record to the behavior pattern and to separate network evidence."
+        },
+        {
+          "id": "pattern",
+          "type": "behavior_pattern",
+          "label": "Observed pattern",
+          "x": 50,
+          "y": 51,
+          "focus": true,
+          "description": "A supplied three-step pattern is represented as a node linked to each of its positions."
+        },
+        {
+          "id": "first",
+          "type": "pattern_step",
+          "label": "Step 1",
+          "x": 82,
+          "y": 18,
+          "focus": true,
+          "description": "The first position connects to the second within the same supplied pattern. This ordering applies only within the pattern."
+        },
+        {
+          "id": "second",
+          "type": "pattern_step",
+          "label": "Step 2",
+          "x": 82,
+          "y": 51,
+          "focus": true,
+          "description": "The middle position records its neighbors inside a supplied pattern and can be linked to a system-call category."
+        },
+        {
+          "id": "third",
+          "type": "pattern_step",
+          "label": "Step 3",
+          "x": 82,
+          "y": 84,
+          "focus": true,
+          "description": "The third position closes this supplied pattern. Its links cannot reconstruct the installation timeline."
+        },
+        {
+          "id": "call",
+          "type": "syscall",
+          "label": "I/O event",
+          "x": 50,
+          "y": 18,
+          "focus": true,
+          "description": "A supplied step maps to an observed system-call category. The example omits call arguments."
+        },
+        {
+          "id": "network",
+          "type": "network_evidence",
+          "label": "TCP summary",
+          "x": 18,
+          "y": 84,
+          "focus": false,
+          "description": "An aggregate TCP statistic appears in the installation record. Network destinations are outside this graph's scope."
+        }
+      ],
+      "edges": [
+        {
+          "from": "root",
+          "to": "pattern",
+          "type": "exhibits_pattern"
+        },
+        {
+          "from": "root",
+          "to": "network",
+          "type": "has_network_metric"
+        },
+        {
+          "from": "pattern",
+          "to": "first",
+          "type": "pattern_has_step"
+        },
+        {
+          "from": "pattern",
+          "to": "second",
+          "type": "pattern_has_step"
+        },
+        {
+          "from": "pattern",
+          "to": "third",
+          "type": "pattern_has_step"
+        },
+        {
+          "from": "first",
+          "to": "second",
+          "type": "followed_by"
+        },
+        {
+          "from": "second",
+          "to": "third",
+          "type": "followed_by"
+        },
+        {
+          "from": "second",
+          "to": "call",
+          "type": "matches_syscall"
+        }
+      ]
+    }
+  ]
+}
